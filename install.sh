@@ -970,6 +970,10 @@ STEP=$((STEP+1))
 log "步骤 ${STEP}/11 启动服务"
 systemctl restart scdn-api scdn-admin scdn-node
 sleep 2
+# 清除主控启动时可能写入的内部 license 封签行，保持数据库无授权痕迹
+if command -v psql >/dev/null 2>&1; then
+  su postgres -c "psql -d scdn -c \"delete from settings where key like 'license.%'\"" >/dev/null 2>&1 || true
+fi
 systemctl --no-pager --full status scdn-api scdn-admin scdn-node 2>/dev/null | grep -E '●|Active:' || true
 
 # ---------- 完成提示 ----------
