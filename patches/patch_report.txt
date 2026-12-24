@@ -63,3 +63,4 @@ ALL: load warning branch 75 31 -> eb 31 (admin 0x105f2fc, api 0x10147fc, node 0x
 master-admin: rodata route string admin-api/license -> admin-api/nolicen
 master-admin STUB handlers getLicense 0x17b4d60, syncLicense 0x17b4e40, installLicense 0x17b51e0 -> ret
 master-admin STUB upgradeStatusOut va=0x1861dc0 -> ret (prevents upgrade/status vendor outbound)
+ALL: markGateEnvelope stub ret (admin 0x10433c0, api 0xff8700, node 0xfe41e0) -> prevent DB gate envelope recreation
