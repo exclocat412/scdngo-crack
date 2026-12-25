@@ -123,3 +123,11 @@
 - 实测：三服务 active，healthz 200，公网外连 0；创建/删除节点 200。
 - 仍无法物理删除的部分：Go 二进制内未执行的 `scdn/internal/license` 函数体、字符串、
   pclntab 符号仍存在；`agent`/`seed`/`migrate`/`logmigrate` 为官方原版工具，未做同等改写。
+
+## 五、追加：周期性云端风控外连通道切断
+- 2026-12-26 静态复审发现 `master-api` 的 `security.(*Service).RunSweepLoop` 会启动
+  `security.(*Service).runRiskLibLoop` → `fetchCloudDefault` → `fetchCloudIPs`，按周期向
+  厂商云端风控库拉取数据；另有 `InstanceClient.UploadBL/UnblockBL` 云端黑名单上报入口。
+- 已在最终二进制中把 `runRiskLibLoop`（master-api / master-node）改为直接返回，
+  `UploadBL`/`UnblockBL` 改为零值空实现；新 bundle sha256
+  `853b73ba570f3a05f5f998ab034b88dd5d75e7c38e77093a576a3531b7dd093a`。
