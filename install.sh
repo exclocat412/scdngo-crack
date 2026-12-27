@@ -675,7 +675,7 @@ log "步骤 ${STEP}/11 下载破解版安装包(GitHub Release)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 BUNDLE_URL="${SCDN_CRACK_BUNDLE_URL:-https://github.com/exclocat412/scdngo-crack/releases/latest/download/scdn-crack-bundle.tar.gz}"
-BUNDLE_SHA256="e9c5e2ce0f93c6bbd1ae0ca65e2f437b1c6c4c7eb61689170626580e89888fe7"
+BUNDLE_SHA256="61ce4cfd28e730b0e4da44957e807a009e113b56f6421d9878bcb917bde80a90"
 curl -fsSL --retry 3 -o "$TMP/scdn-crack-bundle.tar.gz" "$BUNDLE_URL" \
   || die "破解包下载失败(检查 GitHub 访问/Release 是否存在)"
 ACTUAL="$(sha256sum "$TMP/scdn-crack-bundle.tar.gz" | awk '{print $1}')"
